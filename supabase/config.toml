@@ -1,0 +1,4 @@
+project_id = "lstflkuazimeokftlmxr"
+
+[functions.context-lens]
+verify_jwt = false
