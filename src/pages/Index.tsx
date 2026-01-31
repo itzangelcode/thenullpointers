@@ -1,9 +1,10 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { FeatureCard } from "@/components/FeatureCard";
 import { TextInputArea } from "@/components/TextInputArea";
 import { ResultDisplay } from "@/components/ResultDisplay";
 import { ToneOptions } from "@/components/ToneOptions";
 import { useContextLens } from "@/hooks/useContextLens";
+import { useExtensionBridge } from "@/hooks/useExtensionBridge";
 import { Separator } from "@/components/ui/separator";
 
 type FeatureType = "decode" | "simplify" | "tone";
@@ -54,6 +55,25 @@ export default function Index() {
   const [additionalContext, setAdditionalContext] = useState("");
 
   const { processText, isLoading, result, clear } = useContextLens({ feature: activeFeature });
+  const { pendingAction, clearPendingAction, isExtension } = useExtensionBridge();
+
+  // Handle incoming text from extension content script or context menu
+  useEffect(() => {
+    if (pendingAction) {
+      setActiveFeature(pendingAction.type);
+      setInputText(pendingAction.text);
+      clearPendingAction();
+      
+      // Auto-process the text
+      setTimeout(() => {
+        if (pendingAction.type === "tone") {
+          processText(pendingAction.text, toneStyle, additionalContext);
+        } else {
+          processText(pendingAction.text);
+        }
+      }, 100);
+    }
+  }, [pendingAction, clearPendingAction, processText, toneStyle, additionalContext]);
 
   const handleFeatureChange = (feature: FeatureType) => {
     setActiveFeature(feature);
@@ -70,17 +90,22 @@ export default function Index() {
     }
   };
 
+  // Extension popup sizing
+  const containerClasses = isExtension 
+    ? "w-[400px] min-h-[500px] max-h-[600px] overflow-y-auto bg-background"
+    : "min-h-screen bg-background";
+
   return (
-    <div className="min-h-screen bg-background">
+    <div className={containerClasses}>
       {/* Header */}
-      <header className="border-b border-border bg-card/50">
-        <div className="container max-w-4xl mx-auto px-4 py-6">
+      <header className="border-b border-border bg-card/50 sticky top-0 z-10">
+        <div className="container max-w-4xl mx-auto px-4 py-4">
           <div className="flex items-center gap-3">
             <div className="p-2 rounded-xl bg-primary/10">
               <svg
                 viewBox="0 0 24 24"
                 fill="none"
-                className="w-8 h-8 text-primary"
+                className="w-6 h-6 text-primary"
                 stroke="currentColor"
                 strokeWidth="2"
                 aria-hidden="true"
@@ -94,8 +119,8 @@ export default function Index() {
               </svg>
             </div>
             <div>
-              <h1 className="text-2xl font-bold text-foreground">ContextLens</h1>
-              <p className="text-sm text-muted-foreground">
+              <h1 className="text-xl font-bold text-foreground">ContextLens</h1>
+              <p className="text-xs text-muted-foreground">
                 Understand, simplify, and communicate better
               </p>
             </div>
@@ -165,12 +190,14 @@ export default function Index() {
         </section>
       </main>
 
-      {/* Footer */}
-      <footer className="border-t border-border mt-auto">
-        <div className="container max-w-4xl mx-auto px-4 py-6 text-center text-sm text-muted-foreground">
-          <p>ContextLens — Making communication accessible for everyone</p>
-        </div>
-      </footer>
+      {/* Footer - hide in extension mode for space */}
+      {!isExtension && (
+        <footer className="border-t border-border mt-auto">
+          <div className="container max-w-4xl mx-auto px-4 py-6 text-center text-sm text-muted-foreground">
+            <p>ContextLens — Making communication accessible for everyone</p>
+          </div>
+        </footer>
+      )}
     </div>
   );
 }

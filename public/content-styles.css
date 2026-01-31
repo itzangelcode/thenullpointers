@@ -1,0 +1,60 @@
+/* ContextLens floating button styles */
+#contextlens-floating-btn {
+  position: absolute;
+  z-index: 2147483647;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #4A7C74 0%, #3D6B64 100%);
+  color: white;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(74, 124, 116, 0.4), 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+#contextlens-floating-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 16px rgba(74, 124, 116, 0.5), 0 3px 6px rgba(0, 0, 0, 0.15);
+}
+
+#contextlens-floating-btn:active {
+  transform: scale(0.95);
+}
+
+#contextlens-floating-btn svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  fill: none;
+}
+
+/* Animation for button appearance */
+@keyframes contextlens-pop-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+#contextlens-floating-btn[style*="display: flex"] {
+  animation: contextlens-pop-in 0.15s ease-out;
+}
+
+/* Respect user's motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  #contextlens-floating-btn {
+    transition: none;
+  }
+  
+  #contextlens-floating-btn[style*="display: flex"] {
+    animation: none;
+  }
+}
