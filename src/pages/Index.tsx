@@ -87,7 +87,7 @@ export default function Index() {
             <div>
               <h1 className="text-2xl font-bold text-foreground">ContextLens</h1>
               <p className="text-sm text-muted-foreground">
-                Understand, simplify, and communicate better
+                Less confusion. More connection.
               </p>
             </div>
           </div>

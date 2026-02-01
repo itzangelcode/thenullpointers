@@ -55,10 +55,6 @@ export default {
           DEFAULT: "hsl(var(--decoder))",
           light: "hsl(var(--decoder-light))",
         },
-        simplify: {
-          DEFAULT: "hsl(var(--simplify))",
-          light: "hsl(var(--simplify-light))",
-        },
         tone: {
           DEFAULT: "hsl(var(--tone))",
           light: "hsl(var(--tone-light))",
