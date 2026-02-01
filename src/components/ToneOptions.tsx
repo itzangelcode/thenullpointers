@@ -88,7 +88,7 @@ export function ToneOptions({
             )}
           />
         </div>
-        <div className="flex items-center justify-end">
+        <div className="flex items-center justify-start">
           {isSupported && (
             <Button
               type="button"
