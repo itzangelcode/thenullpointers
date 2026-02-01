@@ -11,61 +11,61 @@
 
 @layer base {
   :root {
-    /* Light lavender background */
-    --background: 270 30% 96%;
-    --foreground: 270 30% 15%;
+    /* Very light lavender background */
+    --background: 270 40% 97%;
+    --foreground: 270 60% 20%;
 
-    /* Cream header/card backgrounds */
-    --card: 45 40% 95%;
-    --card-foreground: 270 30% 15%;
+    /* White/cream header and cards */
+    --card: 40 50% 98%;
+    --card-foreground: 270 60% 20%;
 
-    --popover: 45 40% 95%;
-    --popover-foreground: 270 30% 15%;
+    --popover: 40 50% 98%;
+    --popover-foreground: 270 60% 20%;
 
     /* Medium purple primary */
     --primary: 270 50% 55%;
     --primary-foreground: 0 0% 100%;
 
     /* Light cream secondary */
-    --secondary: 45 35% 92%;
-    --secondary-foreground: 270 30% 20%;
+    --secondary: 40 40% 95%;
+    --secondary-foreground: 270 55% 25%;
 
     /* Light lavender for muted elements */
-    --muted: 270 20% 92%;
-    --muted-foreground: 270 15% 40%;
+    --muted: 270 25% 94%;
+    --muted-foreground: 270 40% 35%;
 
     /* Soft lavender accent */
-    --accent: 270 25% 90%;
-    --accent-foreground: 270 40% 30%;
+    --accent: 270 30% 92%;
+    --accent-foreground: 270 50% 25%;
 
     /* Soft muted coral for errors - not alarming */
     --destructive: 0 45% 50%;
     --destructive-foreground: 0 0% 100%;
 
     /* Soft purple borders */
-    --border: 270 20% 88%;
-    --input: 270 20% 88%;
+    --border: 270 25% 90%;
+    --input: 270 25% 90%;
     --ring: 270 50% 55%;
 
     --radius: 1rem;
 
-    /* Feature-specific colors - purple shades */
-    --decoder: 280 55% 45%;
-    --decoder-light: 280 40% 92%;
-    --tone: 260 50% 50%;
-    --tone-light: 260 35% 92%;
+    /* Feature-specific colors - darker purple shades */
+    --decoder: 280 55% 40%;
+    --decoder-light: 280 45% 94%;
+    --tone: 260 50% 45%;
+    --tone-light: 260 40% 94%;
 
     /* Success color - soft green */
     --success: 150 40% 45%;
     --success-foreground: 0 0% 100%;
 
-    --sidebar-background: 45 40% 95%;
-    --sidebar-foreground: 270 25% 30%;
+    --sidebar-background: 40 50% 98%;
+    --sidebar-foreground: 270 50% 25%;
     --sidebar-primary: 270 50% 55%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 270 25% 90%;
-    --sidebar-accent-foreground: 270 40% 30%;
-    --sidebar-border: 270 20% 88%;
+    --sidebar-accent: 270 30% 92%;
+    --sidebar-accent-foreground: 270 50% 25%;
+    --sidebar-border: 270 25% 90%;
     --sidebar-ring: 270 50% 55%;
   }
 
