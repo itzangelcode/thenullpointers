@@ -5,7 +5,7 @@ const corsHeaders = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
 };
 
-type FeatureType = "decode" | "simplify" | "tone";
+type FeatureType = "decode" | "tone";
 
 interface RequestBody {
   text: string;
@@ -31,21 +31,6 @@ Format:
 • **Note:** Hidden meaning ONLY if clearly present in the text itself
 
 Do NOT invent meaning. If something is unclear, say it's unclear.`,
-
-  simplify: `You rewrite complex text in simpler words. Be brief and accurate.
-
-STRICT RULES:
-- Provide a simple 1-2 sentence rewrite
-- PRESERVE the exact original meaning — do NOT add or remove information
-- Do NOT interpret, expand, or add context that wasn't in the original
-- If there are key terms, define them briefly (2-3 max)
-- Do NOT advise or suggest anything
-
-Format:
-• **In simple terms:** (1-2 sentences — same meaning, simpler words)
-• **Key terms:** (only if jargon exists, otherwise skip)
-
-Your rewrite must mean EXACTLY what the original meant — nothing more, nothing less.`,
 
   tone: `You polish the user's message while keeping their exact meaning.
 
