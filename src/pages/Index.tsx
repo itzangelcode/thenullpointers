@@ -128,7 +128,7 @@ export default function Index() {
             isLoading={isLoading}
             placeholder={inputPlaceholders[activeFeature]}
             label={inputLabels[activeFeature]}
-            showVoiceInput={activeFeature === "tone"}
+            showVoiceInput={true}
           />
         </section>
 
