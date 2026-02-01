@@ -1,17 +1,16 @@
 import { cn } from "@/lib/utils";
-import { Search, Sparkles, MessageCircle } from "lucide-react";
+import { Search, MessageCircle } from "lucide-react";
 
 interface FeatureCardProps {
   title: string;
   description: string;
-  icon: "decoder" | "simplify" | "tone";
+  icon: "decoder" | "tone";
   isActive: boolean;
   onClick: () => void;
 }
 
 const iconMap = {
   decoder: Search,
-  simplify: Sparkles,
   tone: MessageCircle,
 };
 
@@ -21,13 +20,6 @@ const colorMap = {
     border: "border-decoder/30",
     text: "text-decoder",
     activeBg: "bg-decoder",
-    activeText: "text-primary-foreground",
-  },
-  simplify: {
-    bg: "bg-simplify-light",
-    border: "border-simplify/30",
-    text: "text-simplify",
-    activeBg: "bg-simplify",
     activeText: "text-primary-foreground",
   },
   tone: {
