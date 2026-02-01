@@ -1,6 +1,11 @@
+import { useEffect } from "react";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Textarea } from "@/components/ui/textarea";
+import { Button } from "@/components/ui/button";
+import { Mic, MicOff } from "lucide-react";
+import { useVoiceInput } from "@/hooks/useVoiceInput";
+import { cn } from "@/lib/utils";
 
 const toneOptions = [
   { value: "professional", label: "Professional", description: "Formal and polished" },
@@ -23,6 +28,25 @@ export function ToneOptions({
   additionalContext,
   onContextChange,
 }: ToneOptionsProps) {
+  const { isListening, isSupported, transcript, startListening, stopListening, clearTranscript } =
+    useVoiceInput();
+
+  // Append voice transcript to context
+  useEffect(() => {
+    if (transcript) {
+      onContextChange(additionalContext + (additionalContext ? " " : "") + transcript);
+      clearTranscript();
+    }
+  }, [transcript, additionalContext, onContextChange, clearTranscript]);
+
+  const handleVoiceToggle = () => {
+    if (isListening) {
+      stopListening();
+    } else {
+      startListening();
+    }
+  };
+
   return (
     <div className="space-y-6">
       <div className="space-y-3">
@@ -52,16 +76,48 @@ export function ToneOptions({
         <Label htmlFor="additional-context" className="text-sm font-medium">
           Additional context (optional)
         </Label>
-        <Textarea
-          id="additional-context"
-          value={additionalContext}
-          onChange={(e) => onContextChange(e.target.value)}
-          placeholder="E.g., 'This is for a job application' or 'I want to decline politely'"
-          className="min-h-[80px] text-base"
-        />
-        <p className="text-sm text-muted-foreground">
-          Help the AI understand the situation better
-        </p>
+        <div className="relative">
+          <Textarea
+            id="additional-context"
+            value={additionalContext}
+            onChange={(e) => onContextChange(e.target.value)}
+            placeholder="E.g., 'This is for a job application' or 'I want to decline politely'"
+            className={cn(
+              "min-h-[80px] text-base",
+              isListening && "border-success ring-2 ring-success/30"
+            )}
+          />
+        </div>
+        <div className="flex items-center justify-between">
+          <p className="text-sm text-muted-foreground">
+            Help the AI understand the situation better
+          </p>
+          {isSupported && (
+            <Button
+              type="button"
+              variant={isListening ? "default" : "secondary"}
+              size="sm"
+              onClick={handleVoiceToggle}
+              className={cn(
+                "gap-2",
+                isListening && "bg-success hover:bg-success/90 animate-pulse-gentle"
+              )}
+              aria-label={isListening ? "Stop voice input" : "Start voice input"}
+            >
+              {isListening ? (
+                <>
+                  <MicOff className="w-4 h-4" />
+                  Stop
+                </>
+              ) : (
+                <>
+                  <Mic className="w-4 h-4" />
+                  Voice
+                </>
+              )}
+            </Button>
+          )}
+        </div>
       </div>
     </div>
   );
