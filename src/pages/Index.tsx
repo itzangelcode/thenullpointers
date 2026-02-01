@@ -6,7 +6,7 @@ import { ToneOptions } from "@/components/ToneOptions";
 import { useContextLens } from "@/hooks/useContextLens";
 import { Separator } from "@/components/ui/separator";
 
-type FeatureType = "decode" | "tone";
+type FeatureType = "decode" | "simplify" | "tone";
 
 const features = [
   {
@@ -14,6 +14,12 @@ const features = [
     title: "Context Decoder",
     description: "Understand the real meaning behind messages",
     icon: "decoder" as const,
+  },
+  {
+    id: "simplify" as const,
+    title: "Simplify",
+    description: "Make complex text easy to understand",
+    icon: "simplify" as const,
   },
   {
     id: "tone" as const,
@@ -25,16 +31,19 @@ const features = [
 
 const inputLabels: Record<FeatureType, string> = {
   decode: "Paste the text you want to understand better",
+  simplify: "Paste the complex text you want simplified",
   tone: "What do you want to say?",
 };
 
 const inputPlaceholders: Record<FeatureType, string> = {
   decode: 'E.g., "Sure, I\'d love to help with that..." or any message you\'re unsure about',
+  simplify: "E.g., banking terms, legal documents, government forms, or slang you don't understand",
   tone: "E.g., 'I can't come to the meeting tomorrow' or 'I want to ask for a raise'",
 };
 
 const resultTitles: Record<FeatureType, string> = {
   decode: "Context Analysis",
+  simplify: "Simplified Version",
   tone: "Suggested Response",
 };
 
@@ -101,7 +110,7 @@ export default function Index() {
           <h2 id="features-heading" className="sr-only">
             Choose a feature
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {features.map((feature) => (
               <FeatureCard
                 key={feature.id}

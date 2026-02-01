@@ -1,7 +1,7 @@
 import { useState, useCallback } from "react";
 import { toast } from "sonner";
 
-type FeatureType = "decode" | "tone";
+type FeatureType = "decode" | "simplify" | "tone";
 
 interface UseContextLensOptions {
   feature: FeatureType;
@@ -73,8 +73,7 @@ export function useContextLens({ feature }: UseContextLensOptions) {
 
             try {
               const parsed = JSON.parse(jsonStr);
-              // Gemini API format: candidates[0].content.parts[0].text
-              const content = parsed.candidates?.[0]?.content?.parts?.[0]?.text as string | undefined;
+              const content = parsed.choices?.[0]?.delta?.content as string | undefined;
               if (content) {
                 fullText += content;
                 setResult(fullText);

@@ -5,7 +5,7 @@ const corsHeaders = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
 };
 
-type FeatureType = "decode" | "tone";
+type FeatureType = "decode" | "simplify" | "tone";
 
 interface RequestBody {
   text: string;
@@ -31,6 +31,21 @@ Format:
 • **Note:** Hidden meaning ONLY if clearly present in the text itself
 
 Do NOT invent meaning. If something is unclear, say it's unclear.`,
+
+  simplify: `You rewrite complex text in simpler words. Be brief and accurate.
+
+STRICT RULES:
+- Provide a simple 1-2 sentence rewrite
+- PRESERVE the exact original meaning — do NOT add or remove information
+- Do NOT interpret, expand, or add context that wasn't in the original
+- If there are key terms, define them briefly (2-3 max)
+- Do NOT advise or suggest anything
+
+Format:
+• **In simple terms:** (1-2 sentences — same meaning, simpler words)
+• **Key terms:** (only if jargon exists, otherwise skip)
+
+Your rewrite must mean EXACTLY what the original meant — nothing more, nothing less.`,
 
   tone: `You polish the user's message while keeping their exact meaning.
 
@@ -64,9 +79,9 @@ serve(async (req) => {
       );
     }
 
-    const GOOGLE_GEMINI_API_KEY = Deno.env.get("GOOGLE_GEMINI_API_KEY");
-    if (!GOOGLE_GEMINI_API_KEY) {
-      throw new Error("GOOGLE_GEMINI_API_KEY is not configured");
+    const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
+    if (!LOVABLE_API_KEY) {
+      throw new Error("LOVABLE_API_KEY is not configured");
     }
 
     let userMessage = text;
@@ -82,18 +97,19 @@ serve(async (req) => {
     
     for (let attempt = 1; attempt <= maxRetries; attempt++) {
       try {
-        const response = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:streamGenerateContent?alt=sse&key=" + GOOGLE_GEMINI_API_KEY, {
+        const response = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
           method: "POST",
           headers: {
+            Authorization: `Bearer ${LOVABLE_API_KEY}`,
             "Content-Type": "application/json",
           },
           body: JSON.stringify({
-            systemInstruction: {
-              parts: [{ text: systemPrompts[feature] }]
-            },
-            contents: [
-              { role: "user", parts: [{ text: userMessage }] }
+            model: "google/gemini-3-flash-preview",
+            messages: [
+              { role: "system", content: systemPrompts[feature] },
+              { role: "user", content: userMessage },
             ],
+            stream: true,
           }),
         });
 
