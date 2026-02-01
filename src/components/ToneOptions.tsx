@@ -88,10 +88,7 @@ export function ToneOptions({
             )}
           />
         </div>
-        <div className="flex items-center justify-between">
-          <p className="text-sm text-muted-foreground">
-            Help the AI understand the situation better
-          </p>
+        <div className="flex items-center justify-end">
           {isSupported && (
             <Button
               type="button"
