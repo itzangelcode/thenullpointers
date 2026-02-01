@@ -109,7 +109,7 @@ export function ToneOptions({
               ) : (
                 <>
                   <Mic className="w-4 h-4" />
-                  Voice
+                  Voice Input
                 </>
               )}
             </Button>
