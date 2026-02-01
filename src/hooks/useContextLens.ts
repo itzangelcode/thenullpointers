@@ -1,7 +1,7 @@
 import { useState, useCallback } from "react";
 import { toast } from "sonner";
 
-type FeatureType = "decode" | "simplify" | "tone";
+type FeatureType = "decode" | "tone";
 
 interface UseContextLensOptions {
   feature: FeatureType;
