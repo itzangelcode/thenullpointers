@@ -87,9 +87,6 @@ export function TextInputArea({
         )}
       </div>
 
-      <p id="input-help" className="text-sm text-muted-foreground">
-        Press Ctrl+Enter (or Cmd+Enter) to submit
-      </p>
 
       <div className="flex flex-wrap gap-3">
         {showVoiceInput && isSupported && (
