@@ -5,7 +5,7 @@ import { ResultDisplay } from "@/components/ResultDisplay";
 import { ToneOptions } from "@/components/ToneOptions";
 import { useContextLens } from "@/hooks/useContextLens";
 import { Separator } from "@/components/ui/separator";
-import { FriendlySun } from "@/components/FriendlySun";
+import logoImage from "@/assets/logo.png";
 
 type FeatureType = "decode" | "tone";
 
@@ -65,35 +65,20 @@ export default function Index() {
   return (
     <div className="min-h-screen bg-background">
       {/* Header */}
-      <header className="border-b border-border bg-gradient-to-br from-card/80 to-secondary/30 relative overflow-hidden">
+      <header className="border-b border-border bg-card shadow-sm">
         <div className="container max-w-4xl mx-auto px-4 py-6">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <div className="p-2 rounded-xl bg-primary/10">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  className="w-8 h-8 text-primary"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  aria-hidden="true"
-                >
-                  <circle cx="12" cy="12" r="10" />
-                  <circle cx="12" cy="12" r="4" />
-                  <line x1="12" y1="2" x2="12" y2="6" />
-                  <line x1="12" y1="18" x2="12" y2="22" />
-                  <line x1="2" y1="12" x2="6" y2="12" />
-                  <line x1="18" y1="12" x2="22" y2="12" />
-                </svg>
-              </div>
-              <div>
-                <h1 className="text-2xl font-bold text-foreground">ContextLens</h1>
-                <p className="text-sm text-muted-foreground">
-                  Less confusion. More connection.
-                </p>
-              </div>
+          <div className="flex items-center gap-4">
+            <img
+              src={logoImage}
+              alt="ContextLens logo"
+              className="w-12 h-12 sm:w-14 sm:h-14"
+            />
+            <div>
+              <h1 className="text-2xl font-bold text-foreground">ContextLens</h1>
+              <p className="text-sm text-muted-foreground">
+                Less confusion. More connection.
+              </p>
             </div>
-            <FriendlySun className="w-16 h-16 sm:w-20 sm:h-20 opacity-90" />
           </div>
         </div>
       </header>
