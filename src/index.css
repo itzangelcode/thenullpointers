@@ -11,15 +11,15 @@
 
 @layer base {
   :root {
-    /* Light purple background - more saturated */
-    --background: 270 50% 94%;
+    /* Lighter purple background */
+    --background: 270 40% 96%;
     --foreground: 270 60% 20%;
 
-    /* Cream/pastel header and cards */
-    --card: 40 50% 98%;
+    /* Cream header and cards */
+    --card: 40 45% 96%;
     --card-foreground: 270 60% 20%;
 
-    --popover: 40 50% 98%;
+    --popover: 40 45% 96%;
     --popover-foreground: 270 60% 20%;
 
     /* Medium purple primary */
@@ -42,9 +42,9 @@
     --destructive: 0 45% 50%;
     --destructive-foreground: 0 0% 100%;
 
-    /* Soft purple borders */
-    --border: 270 25% 90%;
-    --input: 270 25% 90%;
+    /* Darker purple borders for visibility */
+    --border: 270 40% 75%;
+    --input: 270 40% 75%;
     --ring: 270 50% 55%;
 
     --radius: 1rem;
