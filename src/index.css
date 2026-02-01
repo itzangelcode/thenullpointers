@@ -11,12 +11,12 @@
 
 @layer base {
   :root {
-    /* Very light lavender background */
-    --background: 270 40% 97%;
+    /* Light purple background - more saturated */
+    --background: 270 50% 94%;
     --foreground: 270 60% 20%;
 
-    /* White/cream header and cards */
-    --card: 40 50% 98%;
+    /* Pure white header and cards */
+    --card: 0 0% 100%;
     --card-foreground: 270 60% 20%;
 
     --popover: 40 50% 98%;
